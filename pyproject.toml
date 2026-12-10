@@ -1,0 +1,19 @@
+[project]
+name = "telecomsql"
+version = "0.1.0"
+description = "Telecom report assistant: Claude text-to-SQL over synthetic CDR data, with a written summary"
+requires-python = ">=3.10"
+dependencies = ["anthropic>=2.19", "pydantic>=2", "python-dotenv>=1.0", "streamlit>=1.40", "pandas>=2"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
