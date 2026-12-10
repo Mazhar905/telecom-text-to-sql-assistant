@@ -4,9 +4,9 @@ Ask a telecom question in plain English, for example *"Which 5 cell sites had th
 
 ![Demo](assets/demo.png)
 
-## The problem
+## Why I built this
 
-Operations and business teams at a telecom operator ask the same kinds of questions every week: drop rates per site, data usage per region, revenue per plan. Each one usually waits for an analyst to write SQL. This assistant answers them directly, while showing the SQL so an analyst can check it, and it cannot change the data.
+I've worked around telecom data, and operations and business teams ask the same kinds of questions every week: drop rates per site, data usage per region, revenue per plan. Each one usually waits for an analyst to write SQL. I wanted an assistant that answers them directly, shows the SQL so an analyst can check it, and can't change the data.
 
 ## How it works
 
@@ -38,7 +38,7 @@ flowchart LR
 | `subscribers` | 2,000 | plan, home city, status (active / suspended / churned) |
 | `cdrs` | ~120,000 | 30 days of voice, SMS and data events with duration, MB, call result, charges |
 
-Some patterns are built in on purpose so questions have real answers: three sites (`PEW-002`, `LHE-004`, `KHI-007`) drop calls far more often, there is an evening traffic peak, and usage grows with plan size.
+I built some patterns in on purpose so questions have real answers: three sites (`PEW-002`, `LHE-004`, `KHI-007`) drop calls far more often, there is an evening traffic peak, and usage grows with plan size.
 
 ## Setup
 
@@ -63,7 +63,7 @@ streamlit run app.py                                                            
 
 ## Evaluation
 
-`eval/golden.jsonl` has 12 questions with hand-written reference SQL. `python -m telecomsql.evaluate` runs Claude's SQL and the reference SQL and compares the results (values only, ignoring column names and row order). This is **execution accuracy**, the usual text-to-SQL metric. It needs an API key; results are not published here yet.
+`eval/golden.jsonl` has 12 questions with reference SQL I wrote by hand. `python -m telecomsql.evaluate` runs Claude's SQL and the reference SQL and compares the results (values only, ignoring column names and row order). This is **execution accuracy**, the usual text-to-SQL metric. It needs an API key; I haven't published results yet.
 
 ## Tests
 
